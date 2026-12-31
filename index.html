@@ -358,15 +358,15 @@
         <span><i class="dot" style="background:#f97316"></i>Malla Cu #2/0 (-0.80m)</span>
         <span><i class="dot" style="background:#facc15"></i>Anillo Ext. (-0.50m)</span>
         <span><i class="dot" style="background:#e879f9"></i>52× Bajantes/Chic.</span>
-        <span><i class="dot" style="background:#22d3ee"></i>37× Varillas 2.40m</span>
-        <span><i class="dot" style="background:#ef4444"></i>3× Enlaces Directos</span>
-        <span><i class="dot" style="background:#fde047"></i>10× Cajas Insp. [R]</span>
+        <span><i class="dot" style="background:#22d3ee"></i>38× Varillas 2.40m</span>
+        <span><i class="dot" style="background:#ef4444"></i>4× Enlaces Directos</span>
+        <span><i class="dot" style="background:#fde047"></i>12× Cajas Insp. [R]</span>
       </div>
       <div class="pat-metrics">
         EERSSA: 35×55 m (5×5 m, 14 var.) + Anillo Ext. (13 var., 4 ptes.)<br>
-        SurSolar: 21×33 m (3×3 m, 10 var., bajo TR-1)<br>
-        Total: 1,642 m malla · 37 GT · 120 XA · 130 TA · 10 [R]<br>
-        IEEE 80 V2: Rg = 2.19 / 3.56 Ω · Em = 400 / 548 V ✓
+        SurSolar: 12×48 m (3×3 m, 11 var., bajo TR-1)<br>
+        Total: 1,610 m malla · 38 GT · 105 XA · 136 TA · 12 [R]<br>
+        IEEE 80 V2: Rg = 2.19 / 3.91 Ω · Em = 400 / 582 V ✓
       </div>
     </div>
     <label class="toggle-row">
@@ -4163,10 +4163,10 @@
 
 
     // =========================================================================
-    // 8.5 MALLA DE PUESTA A TIERRA 3D 1:1 (DISEÑO DEFINITIVO PLANO USUARIO V2)
+    // 8.5 MALLA DE PUESTA A TIERRA 3D 1:1 (DISEÑO DEFINITIVO PLANO USUARIO V3)
     //     EERSSA 35×55 m (5.00×5.00 m, 14 var., h=-0.80 m) + Anillo Ext. (13 var., 4 puentes, h=-0.50 m)
-    //     S/E SurSolar 21×33 m (3.00×3.00 m, 10 var., paso bajo replantillo TR-1 -1.25 m)
-    //     37 Varillas Copperweld 5/8"×2.40 m + 10 Cajas [R] + 3 Enlaces Directos + 52 Bajantes/Chicotes
+    //     S/E SurSolar 12×48 m (3.00×3.00 m, 11 var., Lc=444 m, paso bajo replantillo TR-1 -1.25 m)
+    //     38 Varillas Copperweld 5/8"×2.40 m + 12 Cajas [R] + 4 Enlaces Directos + 52 Bajantes/Chicotes
     // =========================================================================
     const patGroup = new THREE.Group();
     patGroup.visible = false;
@@ -4265,11 +4265,11 @@
     for (const u of ePatUs) for (const v of ePatVs) jointSpots.push(ptUV(u, v, H_M));
 
     // 2) EERSSA EXTERIOR PERIMETER RING (EXACT TOPOLOGY FROM USER'S EDITED CAD PLAN:
-    //    South + West + North + NE East segment down to SurSolar Malla 2 top border v=22.20; NO SE East vertical segment!)
+    //    South + West + North + NE East segment down to v=22.20; NO SE East vertical segment!)
     const rU1 = -25.5, rU2 = 30.5, rV1 = -21.5, rV2 = 44.5;
     addPatPoly(patMeshGroup, [
       ptUV(rU2, rV1, H_R), ptUV(rU1, rV1, H_R), ptUV(rU1, rV2, H_R),
-      ptUV(rU2, rV2, H_R), ptUV(rU2, 22.20, H_R), ptUV(30.77, 22.20, H_M)
+      ptUV(rU2, rV2, H_R), ptUV(rU2, 22.20, H_R)
     ], 0.058, matPatRing);
 
     // 4 Buried Radial Jumpers (exact user CAD plan: 2 West + 2 South; NO North or East jumpers!)
@@ -4282,10 +4282,10 @@
       jointSpots.push(ptUV(b[0], b[1], H_R));
     }
 
-    // 3) S/E SURSOLAR COMPLETE MESH V2 (21.0 x 33.0 m, EXACT 3.00 x 3.00 m CELLS, 8x12 cond., Lc=516 m, h = -0.80 m,
+    // 3) S/E SURSOLAR COMPLETE MESH V3 (12.0 x 48.0 m, EXACT 3.00 x 3.00 m CELLS, 5x17 cond., Lc=444 m, h = -0.80 m,
     //    STEPPING CLEANLY TO y = -1.25 m UNDER TR-1 CONCRETE OIL BASIN SLAB / REPLANTILLO!)
-    const sPatUs = Array.from({ length: 8 }, (_, k) => +(27.77 + 3.0 * k).toFixed(2));
-    const sPatVs = Array.from({ length: 12 }, (_, k) => +(-10.80 + 3.0 * k).toFixed(2));
+    const sPatUs = Array.from({ length: 5 }, (_, k) => +(36.77 + 3.0 * k).toFixed(2));
+    const sPatVs = Array.from({ length: 17 }, (_, k) => +(-10.81 + 3.0 * k).toFixed(2));
     const underTR1 = (u, v) => (u > 41.35 && u < 47.35 && v > -7.45 && v < -1.45);
     const patSolarY = (u, v) => underTR1(u, v) ? -1.25 : H_M;
 
@@ -4321,13 +4321,13 @@
     }
     for (const u of sPatUs) for (const v of sPatVs) jointSpots.push(ptUV(u, v, patSolarY(u, v)));
 
-    // 4) THREE DIRECT BURIED EQUIPOTENTIAL LINKS (#2/0 AWG, RED, 1.70 m EACH) UNITING MALLA 1 EERSSA <-> MALLA 2 SURSOLAR
-    for (const lv of [-7.80, 1.20, 16.20]) {
-      addPatSeg(patMeshGroup, ptUV(26.07, lv, H_M), ptUV(27.77, lv, H_M), 0.064, matPatLink);
-      jointSpots.push(ptUV(26.07, lv, H_M), ptUV(27.77, lv, H_M));
+    // 4) FOUR DIRECT BURIED EQUIPOTENTIAL LINKS (#2/0 AWG, RED, 10.70 m EACH + INTERMEDIATE [R] BOX) UNITING MALLA 1 <-> MALLA 2
+    for (const lv of [-7.81, 1.19, 16.19, 31.19]) {
+      addPatSeg(patMeshGroup, ptUV(26.07, lv, H_M), ptUV(36.77, lv, H_M), 0.064, matPatLink);
+      jointSpots.push(ptUV(26.07, lv, H_M), ptUV(36.77, lv, H_M));
     }
 
-    // 5) ALL 37 COPPERWELD RODS 5/8" x 2.40 m (EXACT USER CAD PLAN: 14 EERSSA + 13 ANILLO EXT. + 10 SURSOLAR!)
+    // 5) ALL 38 COPPERWELD RODS 5/8" x 2.40 m (EXACT USER CAD PLAN V3: 14 EERSSA + 13 ANILLO EXT. + 11 SURSOLAR!)
     const patRods = [
       // 14 EERSSA inner compact mesh (exact user V2 design!)
       [-8.93, -15.52, H_M], [26.07, -15.52, H_M], [26.07, 39.48, H_M], [-8.93, 39.48, H_M],
@@ -4341,11 +4341,10 @@
       [-8.93, -21.5, H_R], [1.07, -21.5, H_R], [8.57, -21.5, H_R], [16.07, -21.5, H_R],
       [-25.5, -0.52, H_R], [-25.5, 18.61, H_R], [-25.5, 33.61, H_R],
       [-3.93,  44.5, H_R], [16.07,  44.5, H_R],
-      // 10 SurSolar Malla 2 (exact user V2 design!)
-      [27.77, -10.80, H_M], [48.77, -10.80, H_M], [48.77, 22.20, H_M], [27.77, 22.20, H_M],
-      [27.77,   7.20, H_M], [48.77,   7.20, H_M],
-      [33.77,  -4.80, H_M], [42.77,  -4.80, H_M],
-      [33.77,  13.20, H_M], [42.77,  13.20, H_M]
+      // 11 SurSolar Malla 2 (exact user V3 12x48 m design!)
+      [36.77, -10.81, H_M], [36.77,  4.19, H_M], [36.77, 22.19, H_M], [36.77, 37.19, H_M],
+      [42.61,  -4.76, H_M], [42.77, 13.19, H_M], [42.77, 28.19, H_M],
+      [48.77, -10.81, H_M], [48.77,  4.19, H_M], [48.77, 22.19, H_M], [48.77, 37.19, H_M]
     ];
     const rodShaftGeo = new THREE.CylinderGeometry(0.055, 0.042, 2.40, 10);
     const rodInst = new THREE.InstancedMesh(rodShaftGeo, matPatRod, patRods.length);
@@ -4363,10 +4362,11 @@
     gtInst.instanceMatrix.needsUpdate = true; gtInst.renderOrder = 27;
     patMeshGroup.add(rodInst, gtInst);
 
-    // 6) ALL 10 INSPECTION BOXES [R] (6 EERSSA + 4 SURSOLAR/ENLACE — EXACT USER V2 POSITIONS!)
+    // 6) ALL 12 INSPECTION BOXES [R] (6 EERSSA + 4 ENLACES + 2 SURSOLAR — EXACT USER V3 POSITIONS!)
     const patBoxes = [
       [1.07, 4.48], [16.07, 4.48], [1.07, 19.48], [16.07, 19.48], [1.07, 34.48], [16.07, 34.48],
-      [27.77, 1.20], [33.77, -4.80], [33.77, 13.20], [42.77, 13.20]
+      [31.44, -7.81], [30.76, 1.19], [30.76, 16.19], [30.76, 31.19],
+      [42.77, 13.19], [42.77, 28.19]
     ];
     const boxFrameGeo = new THREE.BoxGeometry(0.68, 0.76, 0.68);
     const boxRimGeo = new THREE.BoxGeometry(0.76, 0.10, 0.76);
@@ -4563,8 +4563,8 @@
       { pos: [4.45, 4.35, tp21Z], text: 'TP-S2 Salida Catacocha (Prot. 21 · Pedestal 2.00m)', cls: 'green', cond: () => tp21Group.visible },
       { pos: ptUV(-6.5, 12.0, -0.35), text: 'Malla EERSSA V2: 35×55 m (5×5 m · 14 var. · -0.80 m)', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
       { pos: ptUV(-22.5, 16.0, -0.05), text: 'Anillo Ext. Cu #2/0 (13 var. · 4 puentes · -0.50 m)', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
-      { pos: ptUV(26.9, 1.20, -0.30), text: '3× Enlaces Directos #2/0 (1.70 m)', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
-      { pos: ptUV(38.0, 11.5, -0.35), text: 'Malla SurSolar V2: 21×33 m (3×3 m · 10 var. · 516 m)', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
+      { pos: ptUV(31.0, 1.19, -0.30), text: '4× Enlaces Directos #2/0 (10.7 m + 4 Cajas [R])', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
+      { pos: ptUV(42.8, 18.0, -0.35), text: 'Malla SurSolar V3: 12×48 m (3×3 m · 11 var. · 444 m)', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
       { pos: ptUV(44.35, -4.45, -1.05), text: 'TR-1: Malla bajo replantillo (-1.25 m)', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels },
       { pos: ptUV(18.26, -4.45, 5.20), text: 'Bajantes Pararrayos ZnO → Contador → GT', cls: 'copper', isPat: true, cond: () => patMode && patShowLabels && patBajantesGroup.visible }
     ];
@@ -4949,7 +4949,7 @@
       mobPatBtn.textContent = on ? '🕸 Malla ON' : '🕸 Ver Malla';
       if (!silent) {
         showToast(on
-          ? '🕸 Malla PAT 3D visible (5×5 m EERSSA + 3×3 m Solar · 37 varillas · 52 bajantes)'
+          ? '🕸 Malla PAT 3D visible (35×55 m EERSSA + 12×48 m Solar · 38 varillas · 52 bajantes)'
           : 'Vista normal de subestaciones restaurada');
       }
     }
